@@ -12,111 +12,64 @@
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   html,body{min-height:100%;background:#F2EDE4;font-family:'Playfair Display',Georgia,serif;color:#1E1208}
   button{outline:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer;font-family:inherit}
-
-  /* Header */
-  .header{
-    background:linear-gradient(160deg,#1A3525 0%,#0F2218 100%);
-    padding:40px 24px 36px;text-align:center;
-    border-bottom:3px solid #C9A84C}
+  .header{background:linear-gradient(160deg,#1A3525 0%,#0F2218 100%);padding:40px 24px 36px;text-align:center;border-bottom:3px solid #C9A84C}
   .hdr-sub{font-size:13px;letter-spacing:.35em;color:rgba(210,185,120,.6);text-transform:uppercase;margin-bottom:14px}
   .hdr-arabic{font-family:'Amiri',serif;font-size:52px;color:#C9A84C;line-height:1.2;margin-bottom:8px}
   .hdr-ru{font-size:24px;font-weight:400;color:#EDE8DF;letter-spacing:.04em;margin-bottom:18px}
   .hdr-line{width:60px;height:1px;background:#C9A84C;opacity:.4;margin:0 auto 16px}
   .hdr-hadith{font-size:16px;color:rgba(237,232,223,.65);line-height:1.7;font-style:italic;max-width:400px;margin:0 auto 6px}
   .hdr-ref{font-size:13px;color:rgba(201,168,76,.5)}
-
-  /* Nav */
   .nav{display:flex;background:#1A3525;border-bottom:2px solid #0F2218}
-  .nav-btn{flex:1;padding:15px 8px;border:none;background:none;
-    font-family:'Playfair Display',serif;font-size:17px;color:rgba(210,185,120,.5);
-    border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .25s}
+  .nav-btn{flex:1;padding:14px 6px;border:none;background:none;font-family:'Playfair Display',serif;font-size:15px;color:rgba(210,185,120,.5);border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .25s}
   .nav-btn.active{color:#C9A84C;border-bottom-color:#C9A84C}
-
-  /* Page bg */
   .page{background:#F2EDE4;min-height:70vh}
-
-  /* Card */
-  .card{background:#fff;border-radius:14px;margin:14px 16px 0;
-    box-shadow:0 2px 12px rgba(0,0,0,.07);overflow:hidden}
-  .card-head{padding:20px 22px;cursor:pointer;touch-action:manipulation;
-    user-select:none;-webkit-user-select:none;
-    display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .card{background:#fff;border-radius:14px;margin:14px 16px 0;box-shadow:0 2px 12px rgba(0,0,0,.07);overflow:hidden}
+  .card-head{padding:20px 22px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
   .card-head:active{background:#FAF7F2}
-  .card-badge{display:inline-block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
-    color:#8A6C2A;background:#FDF5E4;border:1px solid #E8D49A;
-    border-radius:6px;padding:3px 10px;margin-bottom:8px}
-  .card-arabic-prev{font-family:'Amiri',serif;font-size:26px;direction:rtl;text-align:right;
-    color:#2A1E0A;line-height:1.7}
-  .card-arrow{font-size:22px;color:#C9A84C;flex-shrink:0;margin-top:6px;
-    transition:transform .25s;display:block}
+  .card-badge{display:inline-block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#8A6C2A;background:#FDF5E4;border:1px solid #E8D49A;border-radius:6px;padding:3px 10px;margin-bottom:8px}
+  .card-arabic-prev{font-family:'Amiri',serif;font-size:26px;direction:rtl;text-align:right;color:#2A1E0A;line-height:1.7}
+  .card-arrow{font-size:22px;color:#C9A84C;flex-shrink:0;margin-top:6px;transition:transform .25s;display:block}
   .card-arrow.open{transform:rotate(180deg)}
-  .card-pill{background:#1A3525;color:#C9A84C;border-radius:20px;
-    padding:3px 11px;font-size:14px;flex-shrink:0;align-self:flex-start}
-
-  /* Card body */
+  .card-pill{background:#1A3525;color:#C9A84C;border-radius:20px;padding:3px 11px;font-size:14px;flex-shrink:0;align-self:flex-start}
   .card-body{border-top:1px solid #F0EAE0;padding:22px}
-  .section-label{font-size:12px;letter-spacing:.18em;text-transform:uppercase;
-    color:#B09A6A;margin-bottom:10px;margin-top:20px}
+  .section-label{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#B09A6A;margin-bottom:10px;margin-top:20px}
   .section-label:first-child{margin-top:0}
-  .arabic-block{font-family:'Amiri',serif;font-size:34px;direction:rtl;text-align:right;
-    color:#1A1208;line-height:1.9;background:#FDF8F0;
-    padding:18px 20px;border-radius:10px;
-    border-right:4px solid #C9A84C}
+  .arabic-block{font-family:'Amiri',serif;font-size:34px;direction:rtl;text-align:right;color:#1A1208;line-height:1.9;background:#FDF8F0;padding:18px 20px;border-radius:10px;border-right:4px solid #C9A84C}
   .trans-text{font-size:17px;color:#6A5430;line-height:1.8;font-style:italic}
   .transl-text{font-size:20px;color:#1E1208;line-height:1.8}
-  .source-text{font-size:14px;color:#B09A6A;margin-top:16px;padding-top:14px;
-    border-top:1px solid #EEE8DA}
-
-  /* Counter */
+  .source-text{font-size:14px;color:#B09A6A;margin-top:16px;padding-top:14px;border-top:1px solid #EEE8DA}
   .ctr-box{margin-top:22px;background:#F7F3EC;border-radius:12px;padding:22px;text-align:center}
   .ctr-lbl{font-size:15px;color:#8A7A5A;margin-bottom:18px;letter-spacing:.04em}
   .ctr-row{display:flex;align-items:center;justify-content:center;gap:28px}
-  .tap-btn{width:110px;height:110px;border-radius:50%;border:none;
-    background:linear-gradient(145deg,#1E4030,#1A3525);
-    color:#C9A84C;font-size:38px;font-weight:700;
-    display:flex;align-items:center;justify-content:center;
-    box-shadow:0 4px 18px rgba(26,53,37,.3);
-    transition:transform .1s,box-shadow .1s;
-    position:relative;overflow:hidden;flex-shrink:0}
+  .tap-btn{width:110px;height:110px;border-radius:50%;border:none;background:linear-gradient(145deg,#1E4030,#1A3525);color:#C9A84C;font-size:38px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(26,53,37,.3);transition:transform .1s,box-shadow .1s;position:relative;overflow:hidden;flex-shrink:0}
   .tap-btn:active{transform:scale(.92);box-shadow:0 2px 8px rgba(26,53,37,.2)}
-  .ripple{position:absolute;border-radius:50%;background:rgba(201,168,76,.3);
-    animation:rout .6s ease-out forwards;pointer-events:none;
-    transform:translate(-50%,-50%);width:10px;height:10px}
+  .ripple{position:absolute;border-radius:50%;background:rgba(201,168,76,.3);animation:rout .6s ease-out forwards;pointer-events:none;transform:translate(-50%,-50%);width:10px;height:10px}
   @keyframes rout{0%{width:10px;height:10px;opacity:.9}100%{width:180px;height:180px;opacity:0}}
   .ctr-stats{text-align:center;display:flex;gap:24px}
   .stat{text-align:center}
   .stat-n{font-size:30px;color:#1A3525;font-weight:700;line-height:1}
   .stat-l{font-size:13px;color:#A09070;margin-top:3px}
   .flash-txt{margin-top:14px;font-size:18px;color:#1A3525;font-weight:700}
-  .reset-lnk{display:inline-block;margin-top:12px;border:none;background:none;
-    font-size:14px;color:#C0A870;text-decoration:underline;padding:4px}
-
-  /* Form */
-  .form-wrap{margin:14px 16px 0;background:#fff;border-radius:14px;
-    box-shadow:0 2px 12px rgba(0,0,0,.07);padding:24px}
+  .reset-lnk{display:inline-block;margin-top:12px;border:none;background:none;font-size:14px;color:#C0A870;text-decoration:underline;padding:4px}
+  .form-wrap{margin:14px 16px 0;background:#fff;border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,.07);padding:24px}
   .form-title{font-size:20px;color:#1A3525;margin-bottom:20px;font-weight:600}
   .f-label{display:block;font-size:15px;color:#6A5A3A;margin-bottom:7px}
-  .f-input{width:100%;border:2px solid #E0D8C4;border-radius:9px;padding:13px 15px;
-    font-size:19px;color:#1A1208;font-family:'Playfair Display',Georgia,serif;
-    outline:none;resize:vertical;background:#FDFAF5;margin-bottom:16px;transition:border-color .2s}
+  .f-input{width:100%;border:2px solid #E0D8C4;border-radius:9px;padding:13px 15px;font-size:19px;color:#1A1208;font-family:'Playfair Display',Georgia,serif;outline:none;resize:vertical;background:#FDFAF5;margin-bottom:16px;transition:border-color .2s}
   .f-input:focus{border-color:#1A3525}
   .f-input.arabic{font-family:'Amiri',serif;font-size:26px;direction:rtl;text-align:right}
   .btn-row{display:flex;gap:12px;flex-wrap:wrap}
-  .btn-save{background:#1A3525;color:#C9A84C;border:none;border-radius:9px;
-    padding:14px 28px;font-size:18px;font-weight:600}
+  .btn-save{background:#1A3525;color:#C9A84C;border:none;border-radius:9px;padding:14px 28px;font-size:18px;font-weight:600}
   .btn-save:active{background:#0F2218}
-  .btn-cancel{background:#fff;color:#7A6A4A;border:2px solid #D8D0BC;border-radius:9px;
-    padding:14px 22px;font-size:18px}
-  .add-btn{display:block;margin:14px 16px 0;width:calc(100% - 32px);
-    background:#1A3525;color:#C9A84C;border:none;border-radius:14px;
-    padding:18px;font-size:20px;font-weight:600;
-    box-shadow:0 4px 14px rgba(26,53,37,.2)}
+  .btn-cancel{background:#fff;color:#7A6A4A;border:2px solid #D8D0BC;border-radius:9px;padding:14px 22px;font-size:18px}
+  .add-btn{display:block;margin:14px 16px 0;width:calc(100% - 32px);background:#1A3525;color:#C9A84C;border:none;border-radius:14px;padding:18px;font-size:20px;font-weight:600;box-shadow:0 4px 14px rgba(26,53,37,.2)}
   .add-btn:active{background:#0F2218}
   .empty-state{text-align:center;padding:60px 24px;color:#B0A080;font-size:18px;line-height:1.8}
   .del-btn{background:none;border:none;color:#D0C0A0;font-size:22px;padding:4px 8px;flex-shrink:0}
   .del-btn:active{color:#D06050}
-
   .last-card{margin-bottom:24px}
+  .quran-note{margin:14px 16px 0;background:#FDF8F0;border-radius:12px;padding:18px 20px;border-left:4px solid #C9A84C}
+  .quran-note p{font-size:15px;color:#8A7A5A;font-style:italic;line-height:1.6}
+  .quran-note span{font-size:13px;color:#B0A070;margin-top:6px;display:block}
 </style>
 </head>
 <body>
@@ -124,109 +77,241 @@
 <script type="text/babel">
 const { useState, useRef, useEffect, useCallback } = React;
 
-const SK_C = 'af_c_v3';
-const SK_M = 'af_m_v3';
+const SK_C = 'af_c_v4';
+const SK_M = 'af_m_v4';
 
-const loadLS = (k,fb)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):fb;}catch(e){return fb;}};
-const saveLS = (k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+const loadLS = function(k, fb) {
+  try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch(e) { return fb; }
+};
+const saveLS = function(k, v) {
+  try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {}
+};
 
 const DUAS = [
-  {id:'d1', badge:"Главное дуа дня Арафат",
-   arabic:"لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
-   trans:"Ля иляха иллаллаху вахдаху ля шарика лях, ляхуль-мульку ва ляхуль-хамду ва хуа 'аля кулли шай'ин кадир",
-   transl:"Нет бога, кроме Аллаха Единого, нет у Него сотоварища. Ему принадлежит власть и хвала, и Он над каждой вещью мощен",
-   source:"Сунан ат-Тирмизи"},
-  {id:'d2', badge:"Дуа о прощении",
-   arabic:"اللَّهُمَّ إِنَّكَ عَفُوٌّ كَرِيمٌ تُحِبُّ الْعَفْوَ فَاعْفُ عَنَّا",
-   trans:"Аллахумма иннака 'афуввун каримун тухиббуль-'афва фа'фу 'анна",
-   transl:"О Аллах, поистине Ты — Прощающий, Щедрый, любишь прощение — так прости же нас",
-   source:"Сунан ат-Тирмизи"},
-  {id:'d3', badge:"Дуа о благе обоих миров",
-   arabic:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
-   trans:"Раббана атина фид-дунья хасанатан ва филь-ахирати хасанатан ва кина 'азабан-нар",
-   transl:"Господь наш, даруй нам добро в этом мире и добро в Последнем мире, и защити нас от мучений Огня",
-   source:"Сура Аль-Бакара, 2:201"},
-  {id:'d4', badge:"Дуа о здоровье и уделе",
-   arabic:"اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَعَافِنِي وَارْزُقْنِي",
-   trans:"Аллахумма-гфир ли вархамни ва 'афини варзукни",
-   transl:"О Аллах, прости меня, помилуй меня, даруй мне здоровье и обеспечь меня уделом",
-   source:"Сахих Муслим"},
-  {id:'d5', badge:"Тасбих",
-   arabic:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ سُبْحَانَ اللَّهِ الْعَظِيمِ",
-   trans:"Субханаллахи ва бихамдихи, субханаллахиль-'азым",
-   transl:"Пречист Аллах и хвала Ему. Пречист Аллах Великий",
-   source:"Сахих аль-Бухари"},
-  {id:'d6', badge:"Дуа о знании",
-   arabic:"رَّبِّ زِدْنِي عِلْمًا",
-   trans:"Рабби зидни 'ильма",
-   transl:"Господь мой, прибавь мне знания",
-   source:"Сура Та Ха, 20:114"},
-  {id:'d7', badge:"Дуа о защите от Огня",
-   arabic:"اللَّهُمَّ أَجِرْنِي مِنَ النَّارِ",
-   trans:"Аллахумма аджирни минан-нар",
-   transl:"О Аллах, защити меня от Огня",
-   source:"Сунан Абу Дауд"},
-  {id:'d8', badge:"Дуа о прямом пути",
-   arabic:"اللَّهُمَّ اهْدِنِي وَسَدِّدْنِي",
-   trans:"Аллахумма-хдини ва саддидни",
-   transl:"О Аллах, наставь меня на прямой путь и направь меня к верному",
-   source:"Сахих Муслим"},
-  {id:'d9', badge:"Дуа о великом благе",
-   arabic:"اللهم إني أسألك من فضلك العظيم",
-   trans:"Аллахумма инни ас'алюка мин фадликаль-азым",
-   transl:"О Аллах, я прошу у Тебя из Твоего великого блага",
-   source:"Муснад имама Ахмада"},
-  {id:'d10', badge:"Дуа Живому, Вечносущему",
-   arabic:"اللَّهُمَّ إِنِّي أَسْأَلُكَ بِأَنَّ لَكَ الْحَمْدُ، لَا إِلَهَ إِلَّا أَنْتَ، الْمَنَّانُ، بَدِيعُ السَّمَاوَاتِ وَالْأَرْضِ، يَا ذَا الْجَلَالِ وَالْإِكْرَامِ، يَا حَيُّ يَا قَيُّومُ",
-   trans:"Аллахумма инни асалюка бианна лякаль-хамд, ля иляха илля анта, аль-Маннан, Бадиус-самауати уаль-ард, йа Заль-джаляли уаль-икрам, йа Хаййу йа Каййум",
-   transl:"О Аллах, поистине, я прошу Тебя, ибо Тебе принадлежит вся хвала. Нет божества, достойного поклонения, кроме Тебя, аль-Маннан (Щедро Дарующий), Создатель небес и земли без примера, о Обладатель величия и почёта, о Живой, о Поддерживающий жизнь",
-   source:"Муснад имама Ахмада"},
+  { id:'d1', badge:"Главное дуа дня Арафат",
+    arabic:"لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+    trans:"Ля иляха иллаллаху вахдаху ля шарика лях, ляхуль-мульку ва ляхуль-хамду ва хуа аля кулли шайин кадир",
+    transl:"Нет бога, кроме Аллаха Единого, нет у Него сотоварища. Ему принадлежит власть и хвала, и Он над каждой вещью мощен",
+    source:"Сунан ат-Тирмизи" },
+  { id:'d2', badge:"Дуа о прощении",
+    arabic:"اللَّهُمَّ إِنَّكَ عَفُوٌّ كَرِيمٌ تُحِبُّ الْعَفْوَ فَاعْفُ عَنَّا",
+    trans:"Аллахумма иннака афуввун каримун тухиббуль-афва фафу анна",
+    transl:"О Аллах, поистине Ты — Прощающий, Щедрый, любишь прощение — так прости же нас",
+    source:"Сунан ат-Тирмизи" },
+  { id:'d3', badge:"Дуа о благе обоих миров",
+    arabic:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+    trans:"Раббана атина фид-дунья хасанатан ва филь ахирати хасанатан ва кина азабан-нар",
+    transl:"Господь наш, даруй нам добро в этом мире и добро в Последнем мире, и защити нас от мучений Огня",
+    source:"Сура Аль-Бакара, 2:201" },
+  { id:'d4', badge:"Дуа о здоровье и уделе",
+    arabic:"اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَعَافِنِي وَارْزُقْنِي",
+    trans:"Аллахумма-гфир ли вархамни ва афини варзукни",
+    transl:"О Аллах, прости меня, помилуй меня, даруй мне здоровье и обеспечь меня уделом",
+    source:"Сахих Муслим" },
+  { id:'d5', badge:"Тасбих",
+    arabic:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ سُبْحَانَ اللَّهِ الْعَظِيمِ",
+    trans:"Субханаллахи ва бихамдихи, субханаллахиль-азым",
+    transl:"Пречист Аллах и хвала Ему. Пречист Аллах Великий",
+    source:"Сахих аль-Бухари" },
+  { id:'d6', badge:"Дуа о знании",
+    arabic:"رَّبِّ زِدْنِي عِلْمًا",
+    trans:"Рабби зидни ильма",
+    transl:"Господь мой, прибавь мне знания",
+    source:"Сура Та Ха, 20:114" },
+  { id:'d7', badge:"Дуа о защите от Огня",
+    arabic:"اللَّهُمَّ أَجِرْنِي مِنَ النَّارِ",
+    trans:"Аллахумма аджирни минан-нар",
+    transl:"О Аллах, защити меня от Огня",
+    source:"Сунан Абу Дауд" },
+  { id:'d8', badge:"Дуа о прямом пути",
+    arabic:"اللَّهُمَّ اهْدِنِي وَسَدِّدْنِي",
+    trans:"Аллахумма-хдини ва саддидни",
+    transl:"О Аллах, наставь меня на прямой путь и направь меня к верному",
+    source:"Сахих Муслим" },
+  { id:'d9', badge:"Дуа о великом благе",
+    arabic:"اللهم إني أسألك من فضلك العظيم",
+    trans:"Аллахумма инни ас-алюка мин фадликаль-азым",
+    transl:"О Аллах, я прошу у Тебя из Твоего великого блага",
+    source:"Муснад имама Ахмада" },
+  { id:'d10', badge:"Дуа Живому, Вечносущему",
+    arabic:"اللَّهُمَّ إِنِّي أَسْأَلُكَ بِأَنَّ لَكَ الْحَمْدُ، لَا إِلَهَ إِلَّا أَنْتَ، الْمَنَّانُ، بَدِيعُ السَّمَاوَاتِ وَالْأَرْضِ، يَا ذَا الْجَلَالِ وَالْإِكْرَامِ، يَا حَيُّ يَا قَيُّومُ",
+    trans:"Аллахумма инни асалюка бианна лякаль-хамд, ля иляха илля анта, аль-Маннан, Бадиус-самауати уаль-ард, йа Заль-джаляли уаль-икрам, йа Хаййу йа Каййум",
+    transl:"О Аллах, поистине, я прошу Тебя, ибо Тебе принадлежит вся хвала. Нет божества, достойного поклонения, кроме Тебя, аль-Маннан, Создатель небес и земли, о Обладатель величия и почёта, о Живой, о Поддерживающий жизнь",
+    source:"Муснад имама Ахмада" }
+];
+
+const QURAN_DUAS = [
+  { id:'q1', badge:"1 — аль-Бакара, 127",
+    arabic:"رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنتَ السَّمِيعُ الْعَلِيمُ",
+    trans:"Раббанаа такъаббаль миннаа иннакя анта ссамиигуль алим",
+    transl:"Господь наш! Прими от нас! Воистину, Ты — Слышащий, Знающий" },
+  { id:'q2', badge:"2 — аль-Бакара, 201",
+    arabic:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+    trans:"Раббанаа аатинаа фиддунья хасанатан уа филь ахирати хасанатан уа кина азааба-ннаар",
+    transl:"Господь наш! Одари нас добром в этом мире и добром в Последней жизни и защити нас от мучений в Огне" },
+  { id:'q3', badge:"3 — аль-Бакара, 286",
+    arabic:"رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا",
+    trans:"Раббанаа ляя туахызнаа иннасиинаа ау ахтана",
+    transl:"Господь наш! Не наказывай нас, если мы позабыли или ошиблись" },
+  { id:'q4', badge:"4 — аль-Бакара, 286",
+    arabic:"رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا أَنتَ مَوْلَانَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ",
+    trans:"Раббанаа уаляя тахмиль алайнаа исран камаа хамальтаху аля ллязина мин каблинаа. Раббанаа уаляя тухаммильнаа маляя такъата лянаабих уафу аннаа уа гфирлянаа уархамнаа анта маулянаа фансурнаа аляль каумиль кяфириин",
+    transl:"Господь наш! Не возлагай на нас бремя, которое Ты возложил на наших предшественников. Не обременяй нас тем, что нам не под силу. Будь снисходителен к нам! Прости нас и помилуй! Ты — наш Покровитель. Помоги же нам одержать верх над неверующими" },
+  { id:'q5', badge:"5 — алю-Имран, 8",
+    arabic:"رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً إِنَّكَ أَنتَ الْوَهَّابُ",
+    trans:"Раббанаа ля тузигъ кулюбана бада из хадайтана уа хаб ляна миллядунка рахматан иннака антал-Уаххааб",
+    transl:"Господь наш! Не уклоняй наши сердца после того, как Ты наставил нас на прямой путь, и даруй нам милость от Себя, ведь Ты — Дарующий!" },
+  { id:'q6', badge:"6 — алю-Имран, 147",
+    arabic:"رَبَّنَا اغْفِرْ لَنَا ذُنُوبَنَا وَإِسْرَافَنَا فِي أَمْرِنَا وَثَبِّتْ أَقْدَامَنَا وَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ",
+    trans:"Раббанаа гфир ляна зунубана уа исраафанаа фии амрина уа саббит акъдаамана уансурна аляль-каумиль-кяфириин",
+    transl:"Господь наш! Прости нам наши грехи и излишества в нашем деле, утверди наши стопы и даруй нам победу над неверующими" },
+  { id:'q7', badge:"7 — алю-Имран, 193",
+    arabic:"رَبَّنَا فَاغْفِرْ لَنَا ذُنُوبَنَا وَكَفِّرْ عَنَّا سَيِّئَاتِنَا وَتَوَفَّنَا مَعَ الْأَبْرَارِ",
+    trans:"Раббанаа фагфир ляна зунубана уа каффир аннаа саййиатина уа тауаффанаа маааль абраар",
+    transl:"Господь наш! Прости нам наши грехи, отпусти нам наши прегрешения и умертви нас вместе с благочестивыми" },
+  { id:'q8', badge:"8 — аль-Маида, 114",
+    arabic:"رَبَّنَا وَارْزُقْنَا وَأَنتَ خَيْرُ الرَّازِقِينَ",
+    trans:"Раббанаа уарзукнаа, уа анта хайру рраазикыин",
+    transl:"Господь наш! Надели нас уделом, ведь Ты — Наилучший из дарующих удел" },
+  { id:'q9', badge:"9 — аль-Араф, 23",
+    arabic:"رَبَّنَا ظَلَمْنَا أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ",
+    trans:"Раббанаа залямнаа анфусанаа уа ин лям тагфир лянаа уа тархамнаа лянакуунанна миналь хааасириин",
+    transl:"Господь наш! Мы поступили несправедливо по отношению к себе, и если Ты не простишь нас и не смилостивишься над нами, то мы непременно окажемся среди потерпевших урон" },
+  { id:'q10', badge:"10 — аль-Араф, 89",
+    arabic:"رَبَّنَا افْتَحْ بَيْنَنَا وَبَيْنَ قَوْمِنَا بِالْحَقِّ وَأَنتَ خَيْرُ الْفَاتِحِينَ",
+    trans:"Раббанаа фтах байнанаа уа байна кауминаа биль хаккъи уа анта хайруль фаатихиин",
+    transl:"Господь наш! Рассуди между нами и нашим народом по справедливости, ведь Ты — Наилучший из судей" },
+  { id:'q11', badge:"11 — аль-Араф, 126",
+    arabic:"رَبَّنَا أَفْرِغْ عَلَيْنَا صَبْرًا وَتَوَفَّنَا مُسْلِمِينَ",
+    trans:"Раббанаа афригъ алайнаа сабран уа тауаффанаа муслимиин",
+    transl:"Господь наш! Ниспошли нам терпение и умертви нас мусульманами" },
+  { id:'q12', badge:"12 — аль-Араф, 155-156",
+    arabic:"رَبَّ أَنتَ وَلِيُّنَا فَاغْفِرْ لَنَا وَارْحَمْنَا وَأَنتَ خَيْرُ الْغَافِرِينَ وَاكْتُبْ لَنَا فِي هَٰذِهِ الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ إِنَّا هُدْنَا إِلَيْكَ",
+    trans:"Рабби анта уалиййунаа фагфир ляна уархамнаа уа анта хайруль гаафириин. Уактуб лянаа фии хазихи ддунья хасанатан уа филь ахирати иннаа худнаа иляйк",
+    transl:"Господи! Ты — наш Покровитель, прости же нас и помилуй! Предпиши для нас добро в этом мире и в Последней жизни, ибо мы возвращаемся к Тебе" },
+  { id:'q13', badge:"13 — Худ, 47",
+    arabic:"رَبِّ إِنِّي أَعُوذُ بِكَ أَن أَسْأَلَكَ مَا لَيْسَ لِي بِهِ عِلْمٌ وَإِلَّا تَغْفِرْ لِي وَتَرْحَمْنِي أَكُن مِّنَ الْخَاسِرِينَ",
+    trans:"Рабби иннии агузу бика ан асаляка маа ляйса лии бихи ильм, уа илля тагфирлии уа тархамнии акун миналь хасириин",
+    transl:"Господи! Я прибегаю к Тебе, дабы не просить о том, чего не ведаю. И если Ты не простишь меня и не помилуешь, то я окажусь среди потерпевших убыток" },
+  { id:'q14', badge:"14 — Йусуф, 101",
+    arabic:"رَبِّ أَنتَ وَلِيِّي فِي الدُّنْيَا وَالْآخِرَةِ تَوَفَّنِي مُسْلِمًا وَأَلْحِقْنِي بِالصَّالِحِينَ",
+    trans:"Рабби анта улийи фиддунья уаль ахирати тауаффании муслиман уа альхикнии биссалихиин",
+    transl:"Господи! Ты — мой Покровитель в этом мире и в Последней жизни. Умертви меня мусульманином и присоедини меня к праведникам" },
+  { id:'q15', badge:"15 — Ибрахим, 40",
+    arabic:"رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِن ذُرِّيَّتِي رَبَّنَا وَتَقَبَّلْ دُعَاءِ",
+    trans:"Рабби джгальнии мукыима саляти уа мин зуррияти Раббанаа уа такабаль дуаа",
+    transl:"Господи! Включи меня и часть моего потомства в число тех, кто совершает намаз. Господь наш! Прими мою мольбу" },
+  { id:'q16', badge:"16 — Ибрахим, 41",
+    arabic:"رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ",
+    trans:"Раббанаа гфирлии уалиуалидаййа уа лильму-миниина йаума йакъуумуль хисааб",
+    transl:"Господь наш! Прости меня, моих родителей и верующих в тот день, когда будет представлен счёт" },
+  { id:'q17', badge:"17 — аль-Исра, 24",
+    arabic:"رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",
+    trans:"Рабби рхамхумаа камаа раббайании сагыираан",
+    transl:"Господи! Помилуй их (родителей), ведь они растили меня ребёнком" },
+  { id:'q18', badge:"18 — аль-Кахф, 10",
+    arabic:"رَبَّنَا آتِنَا مِن لَّدُنكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا",
+    trans:"Раббанаа аатинаа миллядунка рахматан уа хаййи ляна мин амринаа рашадаа",
+    transl:"Господь наш! Даруй нам от Себя милость и устрой наше дело наилучшим образом" },
+  { id:'q19', badge:"19 — Та-Ха, 25-28",
+    arabic:"رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي وَاحْلُلْ عُقْدَةً مِّن لِّسَانِي يَفْقَهُوا قَوْلِي",
+    trans:"Рабби шрах лии садрии уа йасирлии амрии уахлюль укъдатан мин лисаании йафкаху каулии",
+    transl:"Господи! Раскрой для меня мою грудь! Облегчи мою миссию! Развяжи узел на моём языке, чтобы они могли понять мою речь" },
+  { id:'q20', badge:"20 — Та-Ха, 114",
+    arabic:"رَبِّ زِدْنِي عِلْمًا",
+    trans:"Рабби зиднии ильман",
+    transl:"Господи! Приумножь мои знания" },
+  { id:'q21', badge:"21 — аль-Анбийа, 83",
+    arabic:"أَنِّي مَسَّنِيَ الضُّرُّ وَأَنتَ أَرْحَمُ الرَّاحِمِينَ",
+    trans:"Анни массанийа ддуру уа анта Архаму Рраахимиин",
+    transl:"Воистину, меня коснулось зло, а ведь Ты — Милосерднейший из милосердных" },
+  { id:'q22', badge:"22 — аль-Муминун, 97",
+    arabic:"رَبِّ أَعُوذُ بِكَ مِنْ هَمَزَاتِ الشَّيَاطِينِ",
+    trans:"Рабби агузу бика мин хамазаати шшайатыын",
+    transl:"Господи! Я прибегаю к Тебе от наваждений дьяволов" },
+  { id:'q23', badge:"23 — аль-Муминун, 109",
+    arabic:"رَبَّنَا آمَنَّا فَاغْفِرْ لَنَا وَارْحَمْنَا وَأَنتَ خَيْرُ الرَّاحِمِينَ",
+    trans:"Раббанаа аманнаа фагфир ляна уархамнаа уа анта хайру рраахмиин",
+    transl:"Господи! Мы уверовали. Прости же нас и помилуй, ибо Ты — Наилучший из милосердных" },
+  { id:'q24', badge:"24 — аль-Фуркан, 65",
+    arabic:"رَبَّنَا اصْرِفْ عَنَّا عَذَابَ جَهَنَّمَ إِنَّ عَذَابَهَا كَانَ غَرَامًا",
+    trans:"Раббанаа срыф аннаа азааба джаханнама инна азаабаха каана гарааман",
+    transl:"Господь наш! Отврати от нас мучения в Геенне, поскольку мучения там не отступают" },
+  { id:'q25', badge:"25 — аль-Фуркан, 74",
+    arabic:"رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",
+    trans:"Раббанаа хаблянаа мин азуааджинаа уа зуррийааатинаа курrata айюнин уаджальнаа лиль муттакыина имаман",
+    transl:"Господь наш! Даруй нам отраду глаз в наших супругах и потомках и сделай нас образцом для богобоязненных" },
+  { id:'q26', badge:"26 — аль-Шуара, 83-85",
+    arabic:"رَبِّ هَبْ لِي حُكْمًا وَأَلْحِقْنِي بِالصَّالِحِينَ وَاجْعَل لِّي لِسَانَ صِدْقٍ فِي الْآخِرِينَ وَاجْعَلْنِي مِن وَرَثَةِ جَنَّةِ النَّعِيمِ",
+    trans:"Рабби хаблии хукман уа альхикнии биссаалихиин. Уаджаль лии лисаана сидкын фийль ахириин. Уаджальнии мин уарасати джаннати ннагьиим",
+    transl:"Господи! Даруй мне знание и воссоедини меня с праведниками! Оставь обо мне правдивую молву в последующих поколениях! Сделай меня одним из наследников Сада блаженства!" },
+  { id:'q27', badge:"27 — аль-Намль, 19",
+    arabic:"رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَىٰ وَالِدَيَّ وَأَنْ أَعْمَلَ صَالِحًا تَرْضَاهُ وَأَدْخِلْنِي بِرَحْمَتِكَ فِي عِبَادِكَ الصَّالِحِينَ",
+    trans:"Рабби аузигнии ан ашкура нигматака ллятии ангамта аляййа уа аля уааалидаййа уа ан агмаля салихан тардааху уа адхыльнии бирахматика фии гибаадика ссаалихиин",
+    transl:"Господи! Внуши мне быть благодарным за Твою милость, которую Ты оказал мне и моим родителям, и совершать праведные деяния, которыми Ты будешь доволен. Введи меня по Своей милости в число Своих праведных рабов" },
+  { id:'q28', badge:"28 — аль-Хашр, 10",
+    arabic:"رَبَّنَا اغْفِرْ لَنَا وَلِإِخْوَانِنَا الَّذِينَ سَبَقُونَا بِالْإِيمَانِ وَلَا تَجْعَلْ فِي قُلُوبِنَا غِلًّا لِّلَّذِينَ آمَنُوا رَبَّنَا إِنَّكَ رَءُوفٌ رَّحِيمٌ",
+    trans:"Раббанаа гфир ляна уа лиихуаанинаа ллязина сабакъуунаа биль ийманн уаляя таджаль фии кулюбина гилялян лилляз'ина ааману раббанаа иннака Рауфун Рахиим",
+    transl:"Господь наш! Прости нас и наших братьев, которые уверовали раньше нас! Не насаждай в наших сердцах ненависти к тем, кто уверовал. Господь наш! Воистину, Ты — Сострадательный, Милосердный" },
+  { id:'q29', badge:"29 — аль-Тахрим, 11",
+    arabic:"رَبِّ ابْنِ لِي عِندَكَ بَيْتًا فِي الْجَنَّةِ",
+    trans:"Рабби бни лии индака байтан филь джанна",
+    transl:"Господи, возведи для меня дом в Раю" },
+  { id:'q30', badge:"30 — Нух, 28",
+    arabic:"رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَلِمَن دَخَلَ بَيْتِيَ مُؤْمِنًا وَلِلْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ وَلَا تَزِدِ الظَّالِمِينَ إِلَّا تَبَارًا",
+    trans:"Рабби гфирлии уалиуалидаййа уа лиман дахаля байтийа му-мининан уа лиль му-миниина уаль му-минати уаляя тазиди зааалимиина илля табаара",
+    transl:"Господи! Прости меня и моих родителей и тех, кто вошёл в мой дом верующим, а также верующих мужчин и женщин. А беззаконникам не приумножай ничего, кроме погибели!" }
 ];
 
 function useCounts() {
-  const [counts, setCounts] = useState(()=>loadLS(SK_C,{}));
-  useEffect(()=>{
-    const h=()=>setCounts(loadLS(SK_C,{}));
-    window.addEventListener('af_upd',h);
-    return ()=>window.removeEventListener('af_upd',h);
-  },[]);
-  const setCount = useCallback((id,v)=>{
-    setCounts(prev=>{
-      const next={...prev,[id]:v};
-      saveLS(SK_C,next);
+  const [counts, setCounts] = useState(function() { return loadLS(SK_C, {}); });
+  useEffect(function() {
+    var h = function() { setCounts(loadLS(SK_C, {})); };
+    window.addEventListener('af_upd', h);
+    return function() { window.removeEventListener('af_upd', h); };
+  }, []);
+  var setCount = useCallback(function(id, v) {
+    setCounts(function(prev) {
+      var next = Object.assign({}, prev);
+      next[id] = v;
+      saveLS(SK_C, next);
       window.dispatchEvent(new Event('af_upd'));
       return next;
     });
-  },[]);
-  return {counts,setCount};
+  }, []);
+  return { counts: counts, setCount: setCount };
 }
 
-function Counter({id,counts,setCount}){
-  const [ripples,setRipples]=useState([]);
-  const [flash,setFlash]=useState(false);
-  const rid=useRef(0);
-  const count=counts[id]||0;
-  const cycles=Math.floor(count/33);
-  const left=33-(count%33);
+function Counter(props) {
+  var id = props.id, counts = props.counts, setCount = props.setCount;
+  var [ripples, setRipples] = useState([]);
+  var [flash, setFlash] = useState(false);
+  var rid = useRef(0);
+  var count = counts[id] || 0;
+  var cycles = Math.floor(count / 33);
+  var left = 33 - (count % 33);
 
-  const tap=(e)=>{
+  var tap = function(e) {
     e.stopPropagation();
-    const next=count+1;
-    setCount(id,next);
-    const rect=e.currentTarget.getBoundingClientRect();
-    const rid_id=++rid.current;
-    setRipples(r=>[...r,{id:rid_id,x:e.clientX-rect.left,y:e.clientY-rect.top}]);
-    setTimeout(()=>setRipples(r=>r.filter(x=>x.id!==rid_id)),600);
-    if(next>0&&next%33===0){setFlash(true);setTimeout(()=>setFlash(false),1800);}
+    var next = count + 1;
+    setCount(id, next);
+    var rect = e.currentTarget.getBoundingClientRect();
+    var rid_id = ++rid.current;
+    setRipples(function(r) { return r.concat([{ id: rid_id, x: e.clientX - rect.left, y: e.clientY - rect.top }]); });
+    setTimeout(function() { setRipples(function(r) { return r.filter(function(x) { return x.id !== rid_id; }); }); }, 600);
+    if (next > 0 && next % 33 === 0) {
+      setFlash(true);
+      setTimeout(function() { setFlash(false); }, 1800);
+    }
   };
 
   return (
-    <div className="ctr-box" onClick={e=>e.stopPropagation()}>
+    <div className="ctr-box" onClick={function(e) { e.stopPropagation(); }}>
       <div className="ctr-lbl">Счётчик прочтений</div>
       <div className="ctr-row">
         <button className="tap-btn" onClick={tap}>
-          {ripples.map(r=><span key={r.id} className="ripple" style={{left:r.x,top:r.y}}/>)}
-          <span style={{position:"relative",zIndex:1}}>{count}</span>
+          {ripples.map(function(r) { return <span key={r.id} className="ripple" style={{ left: r.x, top: r.y }}/>; })}
+          <span style={{ position:"relative", zIndex:1 }}>{count}</span>
         </button>
         <div className="ctr-stats">
           <div className="stat">
@@ -239,45 +324,43 @@ function Counter({id,counts,setCount}){
           </div>
         </div>
       </div>
-      {flash&&<div className="flash-txt">✓ {cycles} {cycles===1?"цикл завершён":"цикла завершено"}!</div>}
-      <button className="reset-lnk" onClick={e=>{e.stopPropagation();setCount(id,0);}}>
+      {flash && <div className="flash-txt">&#10003; {cycles} {cycles === 1 ? "цикл завершён" : "цикла завершено"}!</div>}
+      <button className="reset-lnk" onClick={function(e) { e.stopPropagation(); setCount(id, 0); }}>
         Сбросить счётчик
       </button>
     </div>
   );
 }
 
-function DuaCard({dua,isLast,counts,setCount}){
-  const [open,setOpen]=useState(false);
-  const count=counts[dua.id]||0;
+function DuaCard(props) {
+  var dua = props.dua, isLast = props.isLast, counts = props.counts, setCount = props.setCount;
+  var [open, setOpen] = useState(false);
+  var count = counts[dua.id] || 0;
+
   return (
-    <div className={`card${isLast?" last-card":""}`}>
-      <div className="card-head" onClick={()=>setOpen(o=>!o)}>
-        <div style={{flex:1}}>
+    <div className={"card" + (isLast ? " last-card" : "")}>
+      <div className="card-head" onClick={function() { setOpen(function(o) { return !o; }); }}>
+        <div style={{ flex:1 }}>
           <div className="card-badge">{dua.badge}</div>
           <div className="card-arabic-prev">
-            {dua.arabic.slice(0,38)}{dua.arabic.length>38?"…":""}
+            {dua.arabic.length > 38 ? dua.arabic.slice(0, 38) + "…" : dua.arabic}
           </div>
         </div>
-        <div style={{display:"flex",flexDirection:"column",alignItems:"flex-end",gap:8,flexShrink:0,paddingTop:2}}>
-          {count>0&&<div className="card-pill">{count}</div>}
-          <div className={`card-arrow${open?" open":""}`}>▾</div>
+        <div style={{ display:"flex", flexDirection:"column", alignItems:"flex-end", gap:8, flexShrink:0, paddingTop:2 }}>
+          {count > 0 && <div className="card-pill">{count}</div>}
+          <div className={"card-arrow" + (open ? " open" : "")}>&#9662;</div>
         </div>
       </div>
 
-      {open&&(
+      {open && (
         <div className="card-body">
           <div className="section-label">Арабский текст</div>
           <div className="arabic-block">{dua.arabic}</div>
-
           <div className="section-label">Транскрипция</div>
           <div className="trans-text">{dua.trans}</div>
-
           <div className="section-label">Перевод</div>
           <div className="transl-text">{dua.transl}</div>
-
-          <div className="source-text">Источник: {dua.source}</div>
-
+          {dua.source && <div className="source-text">Источник: {dua.source}</div>}
           <Counter id={dua.id} counts={counts} setCount={setCount}/>
         </div>
       )}
@@ -285,19 +368,20 @@ function DuaCard({dua,isLast,counts,setCount}){
   );
 }
 
-function App(){
-  const [tab,setTab]=useState("duas");
-  const [myDuas,setMyDuas]=useState(()=>loadLS(SK_M,[]));
-  const [showForm,setShowForm]=useState(false);
-  const [myOpen,setMyOpen]=useState(null);
-  const [form,setForm]=useState({title:"",arabic:"",trans:"",transl:""});
-  const {counts,setCount}=useCounts();
+function App() {
+  var [tab, setTab] = useState("duas");
+  var [myDuas, setMyDuas] = useState(function() { return loadLS(SK_M, []); });
+  var [showForm, setShowForm] = useState(false);
+  var [myOpen, setMyOpen] = useState(null);
+  var [form, setForm] = useState({ title:"", arabic:"", trans:"", transl:"" });
+  var ctr = useCounts();
+  var counts = ctr.counts, setCount = ctr.setCount;
 
-  const saveMy=(next)=>{setMyDuas(next);saveLS(SK_M,next);};
-  const addDua=()=>{
-    if(!form.title.trim()&&!form.arabic.trim())return;
-    saveMy([...myDuas,{...form,id:'m'+Date.now()}]);
-    setForm({title:"",arabic:"",trans:"",transl:""});
+  var saveMy = function(next) { setMyDuas(next); saveLS(SK_M, next); };
+  var addDua = function() {
+    if (!form.title.trim() && !form.arabic.trim()) return;
+    saveMy(myDuas.concat([Object.assign({}, form, { id: 'm' + Date.now() })]));
+    setForm({ title:"", arabic:"", trans:"", transl:"" });
     setShowForm(false);
   };
 
@@ -313,99 +397,104 @@ function App(){
       </div>
 
       <div className="nav">
-        <button className={`nav-btn${tab==="duas"?" active":""}`} onClick={()=>setTab("duas")}>Дуа</button>
-        <button className={`nav-btn${tab==="my"?" active":""}`} onClick={()=>setTab("my")}>
-          Мои дуа{myDuas.length>0?` (${myDuas.length})`:""}
+        <button className={"nav-btn" + (tab==="duas" ? " active" : "")} onClick={function() { setTab("duas"); }}>Дуа дня</button>
+        <button className={"nav-btn" + (tab==="quran" ? " active" : "")} onClick={function() { setTab("quran"); }}>30 из Корана</button>
+        <button className={"nav-btn" + (tab==="my" ? " active" : "")} onClick={function() { setTab("my"); }}>
+          {"Мои" + (myDuas.length > 0 ? " (" + myDuas.length + ")" : "")}
         </button>
       </div>
 
       <div className="page">
-        {tab==="duas"&&(
-          <div style={{paddingBottom:8}}>
-            {DUAS.map((d,i)=>(
-              <DuaCard key={d.id} dua={d} isLast={i===DUAS.length-1}
-                counts={counts} setCount={setCount}/>
-            ))}
+
+        {tab === "duas" && (
+          <div style={{ paddingBottom:8 }}>
+            {DUAS.map(function(d, i) {
+              return <DuaCard key={d.id} dua={d} isLast={i===DUAS.length-1} counts={counts} setCount={setCount}/>;
+            })}
           </div>
         )}
 
-        {tab==="my"&&(
-          <div style={{paddingBottom:8}}>
-            {!showForm?(
-              <button className="add-btn" onClick={()=>setShowForm(true)}>+ Добавить своё дуа</button>
-            ):(
+        {tab === "quran" && (
+          <div style={{ paddingBottom:8 }}>
+            <div className="quran-note">
+              <p>«Поистине, ваш Господь — Стеснительный и Щедрый. Он стесняется не ответить Своему рабу ничем, когда тот протягивает к Нему руки в молитве»</p>
+              <span>Абу Дауд 1488</span>
+            </div>
+            {QURAN_DUAS.map(function(d, i) {
+              return <DuaCard key={d.id} dua={d} isLast={i===QURAN_DUAS.length-1} counts={counts} setCount={setCount}/>;
+            })}
+          </div>
+        )}
+
+        {tab === "my" && (
+          <div style={{ paddingBottom:8 }}>
+            {!showForm ? (
+              <button className="add-btn" onClick={function() { setShowForm(true); }}>+ Добавить своё дуа</button>
+            ) : (
               <div className="form-wrap">
                 <div className="form-title">Новое дуа</div>
                 <label className="f-label">Название</label>
                 <input className="f-input" placeholder="Например: Дуа для семьи"
-                  value={form.title} onChange={e=>setForm({...form,title:e.target.value})}/>
+                  value={form.title} onChange={function(e) { setForm(Object.assign({}, form, { title: e.target.value })); }}/>
                 <label className="f-label">Текст на арабском</label>
                 <textarea className="f-input arabic" rows="3" placeholder="اكتب الدعاء هنا"
-                  value={form.arabic} onChange={e=>setForm({...form,arabic:e.target.value})}/>
+                  value={form.arabic} onChange={function(e) { setForm(Object.assign({}, form, { arabic: e.target.value })); }}/>
                 <label className="f-label">Транскрипция (необязательно)</label>
                 <textarea className="f-input" rows="2" placeholder="..."
-                  value={form.trans} onChange={e=>setForm({...form,trans:e.target.value})}/>
+                  value={form.trans} onChange={function(e) { setForm(Object.assign({}, form, { trans: e.target.value })); }}/>
                 <label className="f-label">Перевод</label>
                 <textarea className="f-input" rows="3" placeholder="Перевод на русский..."
-                  value={form.transl} onChange={e=>setForm({...form,transl:e.target.value})}/>
+                  value={form.transl} onChange={function(e) { setForm(Object.assign({}, form, { transl: e.target.value })); }}/>
                 <div className="btn-row">
                   <button className="btn-save" onClick={addDua}>Сохранить</button>
-                  <button className="btn-cancel" onClick={()=>setShowForm(false)}>Отмена</button>
+                  <button className="btn-cancel" onClick={function() { setShowForm(false); }}>Отмена</button>
                 </div>
               </div>
             )}
-
-            {myDuas.length===0?(
+            {myDuas.length === 0 ? (
               <div className="empty-state">
                 Ваши личные дуа появятся здесь.<br/>
                 Нажмите кнопку выше, чтобы добавить.
               </div>
-            ):(
-              myDuas.map((d,i)=>(
-                <div key={d.id} className={`card${i===myDuas.length-1?" last-card":""}`}>
-                  <div className="card-head" onClick={()=>setMyOpen(myOpen===d.id?null:d.id)}>
-                    <div style={{flex:1}}>
-                      <div className="card-badge">Моё дуа</div>
-                      <div className="card-arabic-prev" style={{fontSize:22}}>{d.title||"Без названия"}</div>
-                      {d.arabic&&<div className="card-arabic-prev" style={{fontSize:22,marginTop:4}}>
-                        {d.arabic.slice(0,36)}{d.arabic.length>36?"…":""}
-                      </div>}
+            ) : (
+              myDuas.map(function(d, i) {
+                return (
+                  <div key={d.id} className={"card" + (i===myDuas.length-1 ? " last-card" : "")}>
+                    <div className="card-head" onClick={function() { setMyOpen(myOpen===d.id ? null : d.id); }}>
+                      <div style={{ flex:1 }}>
+                        <div className="card-badge">Моё дуа</div>
+                        <div className="card-arabic-prev" style={{ fontSize:22 }}>{d.title || "Без названия"}</div>
+                        {d.arabic && <div className="card-arabic-prev" style={{ fontSize:22, marginTop:4 }}>
+                          {d.arabic.length > 36 ? d.arabic.slice(0, 36) + "…" : d.arabic}
+                        </div>}
+                      </div>
+                      <div style={{ display:"flex", alignItems:"center", gap:10, flexShrink:0 }}>
+                        {(counts[d.id]||0) > 0 && <div className="card-pill">{counts[d.id]}</div>}
+                        <button className="del-btn" onClick={function(e) { e.stopPropagation(); saveMy(myDuas.filter(function(x) { return x.id !== d.id; })); }}>&#10005;</button>
+                        <div className={"card-arrow" + (myOpen===d.id ? " open" : "")}>&#9662;</div>
+                      </div>
                     </div>
-                    <div style={{display:"flex",alignItems:"center",gap:10,flexShrink:0}}>
-                      {(counts[d.id]||0)>0&&<div className="card-pill">{counts[d.id]}</div>}
-                      <button className="del-btn"
-                        onClick={e=>{e.stopPropagation();saveMy(myDuas.filter(x=>x.id!==d.id));}}>✕</button>
-                      <div className={`card-arrow${myOpen===d.id?" open":""}`}>▾</div>
-                    </div>
+                    {myOpen === d.id && (
+                      <div className="card-body">
+                        {d.arabic && <div><div className="section-label">Арабский текст</div><div className="arabic-block">{d.arabic}</div></div>}
+                        {d.trans && <div><div className="section-label">Транскрипция</div><div className="trans-text">{d.trans}</div></div>}
+                        {d.transl && <div><div className="section-label">Перевод</div><div className="transl-text">{d.transl}</div></div>}
+                        <Counter id={d.id} counts={counts} setCount={setCount}/>
+                      </div>
+                    )}
                   </div>
-                  {myOpen===d.id&&(
-                    <div className="card-body">
-                      {d.arabic&&<>
-                        <div className="section-label">Арабский текст</div>
-                        <div className="arabic-block">{d.arabic}</div>
-                      </>}
-                      {d.trans&&<>
-                        <div className="section-label">Транскрипция</div>
-                        <div className="trans-text">{d.trans}</div>
-                      </>}
-                      {d.transl&&<>
-                        <div className="section-label">Перевод</div>
-                        <div className="transl-text">{d.transl}</div>
-                      </>}
-                      <Counter id={d.id} counts={counts} setCount={setCount}/>
-                    </div>
-                  )}
-                </div>
-              ))
+                );
+              })
             )}
           </div>
         )}
+
       </div>
     </div>
   );
 }
 
-ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(App));
 </script>
 </body>
 </html>
