@@ -3,116 +3,120 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>يَوْم عَرَفَة — День Арафат</title>
+<title>День Арафат — Дуа</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Amiri:wght@400;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet"/>
 <style>
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-  html,body{min-height:100%;background:#07090F}
-  button{outline:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer}
-  ::-webkit-scrollbar{width:4px}
-  ::-webkit-scrollbar-track{background:#07090F}
-  ::-webkit-scrollbar-thumb{background:#2A2215;border-radius:2px}
-  .stars-bg{position:fixed;inset:0;pointer-events:none;z-index:0;
-    background:radial-gradient(ellipse at 20% 10%,#0D1525 0%,#07090F 60%),
-               radial-gradient(ellipse at 80% 80%,#150D08 0%,transparent 60%)}
-  .stars-bg::before{content:'';position:absolute;inset:0;
-    background-image:
-      radial-gradient(1px 1px at 10% 20%,rgba(212,175,55,.6) 0%,transparent 100%),
-      radial-gradient(1px 1px at 30% 10%,rgba(255,255,255,.3) 0%,transparent 100%),
-      radial-gradient(1px 1px at 70% 30%,rgba(212,175,55,.4) 0%,transparent 100%),
-      radial-gradient(1px 1px at 85% 15%,rgba(255,255,255,.2) 0%,transparent 100%),
-      radial-gradient(1.5px 1.5px at 50% 5%,rgba(212,175,55,.5) 0%,transparent 100%),
-      radial-gradient(1px 1px at 90% 60%,rgba(255,255,255,.15) 0%,transparent 100%),
-      radial-gradient(1px 1px at 15% 70%,rgba(212,175,55,.3) 0%,transparent 100%),
-      radial-gradient(1px 1px at 60% 80%,rgba(255,255,255,.2) 0%,transparent 100%),
-      radial-gradient(1px 1px at 5% 90%,rgba(212,175,55,.4) 0%,transparent 100%),
-      radial-gradient(1px 1px at 40% 95%,rgba(255,255,255,.15) 0%,transparent 100%),
-      radial-gradient(1px 1px at 75% 90%,rgba(212,175,55,.3) 0%,transparent 100%),
-      radial-gradient(2px 2px at 25% 45%,rgba(212,175,55,.2) 0%,transparent 100%)}
-  .header-glow{position:absolute;top:-40px;left:50%;transform:translateX(-50%);
-    width:300px;height:150px;
-    background:radial-gradient(ellipse,rgba(212,175,55,.12) 0%,transparent 70%);pointer-events:none}
-  .nav-btn{background:none;border:none;color:#8A7A5A;
-    font-family:'Cormorant Garamond',Georgia,serif;font-size:15px;font-weight:400;
-    padding:8px 20px;border-radius:30px;transition:all .3s;letter-spacing:.05em}
-  .nav-btn:hover{color:#D4AF37}
-  .nav-btn.active{color:#D4AF37;background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.2)}
-  .dua-card{background:linear-gradient(145deg,rgba(255,255,255,.03) 0%,rgba(255,255,255,.01) 100%);
-    border:1px solid rgba(212,175,55,.1);border-radius:16px;
-    transition:border-color .4s;overflow:hidden}
-  .dua-card.open{border-color:rgba(212,175,55,.28)}
-  .card-top{padding:24px 28px;cursor:pointer;touch-action:manipulation;
-    user-select:none;-webkit-user-select:none;position:relative}
-  .card-top:active{background:rgba(212,175,55,.03)}
-  .card-body{padding:0 28px 24px}
-  .tab-btn{background:none;border:none;
-    padding:6px 16px;border-radius:20px;
-    font-family:'Cormorant Garamond',Georgia,serif;font-size:13px;letter-spacing:.08em;
-    transition:all .25s;color:#6A5A3A}
-  .tab-btn:hover{color:#D4AF37}
-  .tab-btn.active{color:#07090F;background:#D4AF37;font-weight:600}
-  .tap-btn{position:relative;overflow:hidden;
-    width:88px;height:88px;border-radius:50%;
-    background:radial-gradient(circle at 40% 35%,rgba(212,175,55,.2) 0%,rgba(212,175,55,.04) 70%,transparent 100%);
-    border:1.5px solid rgba(212,175,55,.35);
-    box-shadow:0 0 28px rgba(212,175,55,.08),inset 0 1px 0 rgba(255,255,255,.06);
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    transition:transform .12s,box-shadow .12s;user-select:none;-webkit-user-select:none;flex-shrink:0}
-  .tap-btn:active{transform:scale(.92)}
-  .tap-btn.flash{background:radial-gradient(circle,rgba(212,175,55,.36) 0%,rgba(212,175,55,.08) 65%)}
-  .ripple{position:absolute;border-radius:50%;background:rgba(212,175,55,.28);
-    animation:rout .65s ease-out forwards;pointer-events:none;
-    transform:translate(-50%,-50%);width:16px;height:16px}
-  @keyframes rout{0%{width:16px;height:16px;opacity:.8}100%{width:120px;height:120px;opacity:0}}
-  .target-chip{background:rgba(255,255,255,.03);border:1px solid rgba(212,175,55,.13);
-    color:#7A6A4A;font-family:'Cormorant Garamond',Georgia,serif;font-size:12px;
-    padding:3px 10px;border-radius:10px;transition:all .2s}
-  .target-chip:hover,.target-chip.sel{background:rgba(212,175,55,.09);color:#D4AF37;border-color:rgba(212,175,55,.28)}
-  .reset-small{background:none;border:none;color:rgba(212,175,55,.25);font-family:inherit;
-    font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:4px 8px;transition:color .2s}
-  .reset-small:hover{color:rgba(212,175,55,.55)}
-  .form-input{width:100%;background:rgba(255,255,255,.03);border:1px solid rgba(212,175,55,.15);
-    border-radius:10px;padding:12px 16px;color:#E8E0CC;
-    font-family:'Cormorant Garamond',Georgia,serif;font-size:15px;
-    outline:none;transition:border-color .25s;resize:vertical}
-  .form-input:focus{border-color:rgba(212,175,55,.4)}
-  .form-input::placeholder{color:#4A3A2A}
-  .arabic-input{font-family:'Amiri',serif;font-size:18px;text-align:right;direction:rtl}
-  .submit-btn{background:linear-gradient(135deg,#B8962A,#D4AF37);border:none;color:#07090F;
-    font-family:'Cormorant Garamond',Georgia,serif;font-size:15px;font-weight:600;
-    padding:12px 32px;border-radius:10px;transition:all .25s;letter-spacing:.05em}
-  .submit-btn:hover{transform:translateY(-1px);box-shadow:0 8px 25px rgba(212,175,55,.3)}
-  .badge{display:inline-block;padding:2px 10px;border-radius:10px;
-    font-size:11px;letter-spacing:.1em;text-transform:uppercase;border:1px solid;margin-bottom:10px}
-  .divider{height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.18),transparent);margin:0}
-  .arabic-text{font-family:'Amiri',serif;direction:rtl;text-align:right;line-height:2;color:#F0E8D0}
-  .trans-text{font-style:italic;color:#A89870;line-height:1.7;font-size:15px}
-  .transl-text{color:#C8B890;line-height:1.7;font-size:16px}
-  .section-fade{animation:fadeUp .4s ease forwards}
-  @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-  .moon-ornament{display:flex;align-items:center;gap:12px;
-    color:rgba(212,175,55,.4);font-size:12px;letter-spacing:.3em;text-transform:uppercase}
-  .moon-ornament::before,.moon-ornament::after{content:'';flex:1;height:1px;
-    background:linear-gradient(90deg,transparent,rgba(212,175,55,.3))}
-  .moon-ornament::after{background:linear-gradient(90deg,rgba(212,175,55,.3),transparent)}
-  .delete-btn{background:none;border:none;color:rgba(255,100,100,.3);
-    font-size:16px;padding:4px;transition:color .2s;line-height:1}
-  .delete-btn:hover{color:rgba(255,100,100,.7)}
-  .cancel-btn{background:none;border:1px solid rgba(212,175,55,.15);color:#6A5A3A;
-    font-family:'Cormorant Garamond',Georgia,serif;font-size:14px;
-    padding:12px 24px;border-radius:10px}
-  .count-pill{display:inline-flex;align-items:center;gap:4px;
-    background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.18);
-    border-radius:20px;padding:2px 9px;font-size:12px;color:rgba(212,175,55,.6);margin-top:8px}
-  @media(max-width:600px){
-    .card-top,.card-body{padding-left:18px;padding-right:18px}
-    .arabic-text{font-size:21px !important}
-    .nav-btn{padding:8px 12px;font-size:13px}
-  }
+  html,body{min-height:100%;background:#F2EDE4;font-family:'Playfair Display',Georgia,serif;color:#1E1208}
+  button{outline:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer;font-family:inherit}
+
+  /* Header */
+  .header{
+    background:linear-gradient(160deg,#1A3525 0%,#0F2218 100%);
+    padding:40px 24px 36px;text-align:center;
+    border-bottom:3px solid #C9A84C}
+  .hdr-sub{font-size:13px;letter-spacing:.35em;color:rgba(210,185,120,.6);text-transform:uppercase;margin-bottom:14px}
+  .hdr-arabic{font-family:'Amiri',serif;font-size:52px;color:#C9A84C;line-height:1.2;margin-bottom:8px}
+  .hdr-ru{font-size:24px;font-weight:400;color:#EDE8DF;letter-spacing:.04em;margin-bottom:18px}
+  .hdr-line{width:60px;height:1px;background:#C9A84C;opacity:.4;margin:0 auto 16px}
+  .hdr-hadith{font-size:16px;color:rgba(237,232,223,.65);line-height:1.7;font-style:italic;max-width:400px;margin:0 auto 6px}
+  .hdr-ref{font-size:13px;color:rgba(201,168,76,.5)}
+
+  /* Nav */
+  .nav{display:flex;background:#1A3525;border-bottom:2px solid #0F2218}
+  .nav-btn{flex:1;padding:15px 8px;border:none;background:none;
+    font-family:'Playfair Display',serif;font-size:17px;color:rgba(210,185,120,.5);
+    border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .25s}
+  .nav-btn.active{color:#C9A84C;border-bottom-color:#C9A84C}
+
+  /* Page bg */
+  .page{background:#F2EDE4;min-height:70vh}
+
+  /* Card */
+  .card{background:#fff;border-radius:14px;margin:14px 16px 0;
+    box-shadow:0 2px 12px rgba(0,0,0,.07);overflow:hidden}
+  .card-head{padding:20px 22px;cursor:pointer;touch-action:manipulation;
+    user-select:none;-webkit-user-select:none;
+    display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .card-head:active{background:#FAF7F2}
+  .card-badge{display:inline-block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+    color:#8A6C2A;background:#FDF5E4;border:1px solid #E8D49A;
+    border-radius:6px;padding:3px 10px;margin-bottom:8px}
+  .card-arabic-prev{font-family:'Amiri',serif;font-size:26px;direction:rtl;text-align:right;
+    color:#2A1E0A;line-height:1.7}
+  .card-arrow{font-size:22px;color:#C9A84C;flex-shrink:0;margin-top:6px;
+    transition:transform .25s;display:block}
+  .card-arrow.open{transform:rotate(180deg)}
+  .card-pill{background:#1A3525;color:#C9A84C;border-radius:20px;
+    padding:3px 11px;font-size:14px;flex-shrink:0;align-self:flex-start}
+
+  /* Card body */
+  .card-body{border-top:1px solid #F0EAE0;padding:22px}
+  .section-label{font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    color:#B09A6A;margin-bottom:10px;margin-top:20px}
+  .section-label:first-child{margin-top:0}
+  .arabic-block{font-family:'Amiri',serif;font-size:34px;direction:rtl;text-align:right;
+    color:#1A1208;line-height:1.9;background:#FDF8F0;
+    padding:18px 20px;border-radius:10px;
+    border-right:4px solid #C9A84C}
+  .trans-text{font-size:17px;color:#6A5430;line-height:1.8;font-style:italic}
+  .transl-text{font-size:20px;color:#1E1208;line-height:1.8}
+  .source-text{font-size:14px;color:#B09A6A;margin-top:16px;padding-top:14px;
+    border-top:1px solid #EEE8DA}
+
+  /* Counter */
+  .ctr-box{margin-top:22px;background:#F7F3EC;border-radius:12px;padding:22px;text-align:center}
+  .ctr-lbl{font-size:15px;color:#8A7A5A;margin-bottom:18px;letter-spacing:.04em}
+  .ctr-row{display:flex;align-items:center;justify-content:center;gap:28px}
+  .tap-btn{width:110px;height:110px;border-radius:50%;border:none;
+    background:linear-gradient(145deg,#1E4030,#1A3525);
+    color:#C9A84C;font-size:38px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 18px rgba(26,53,37,.3);
+    transition:transform .1s,box-shadow .1s;
+    position:relative;overflow:hidden;flex-shrink:0}
+  .tap-btn:active{transform:scale(.92);box-shadow:0 2px 8px rgba(26,53,37,.2)}
+  .ripple{position:absolute;border-radius:50%;background:rgba(201,168,76,.3);
+    animation:rout .6s ease-out forwards;pointer-events:none;
+    transform:translate(-50%,-50%);width:10px;height:10px}
+  @keyframes rout{0%{width:10px;height:10px;opacity:.9}100%{width:180px;height:180px;opacity:0}}
+  .ctr-stats{text-align:center;display:flex;gap:24px}
+  .stat{text-align:center}
+  .stat-n{font-size:30px;color:#1A3525;font-weight:700;line-height:1}
+  .stat-l{font-size:13px;color:#A09070;margin-top:3px}
+  .flash-txt{margin-top:14px;font-size:18px;color:#1A3525;font-weight:700}
+  .reset-lnk{display:inline-block;margin-top:12px;border:none;background:none;
+    font-size:14px;color:#C0A870;text-decoration:underline;padding:4px}
+
+  /* Form */
+  .form-wrap{margin:14px 16px 0;background:#fff;border-radius:14px;
+    box-shadow:0 2px 12px rgba(0,0,0,.07);padding:24px}
+  .form-title{font-size:20px;color:#1A3525;margin-bottom:20px;font-weight:600}
+  .f-label{display:block;font-size:15px;color:#6A5A3A;margin-bottom:7px}
+  .f-input{width:100%;border:2px solid #E0D8C4;border-radius:9px;padding:13px 15px;
+    font-size:19px;color:#1A1208;font-family:'Playfair Display',Georgia,serif;
+    outline:none;resize:vertical;background:#FDFAF5;margin-bottom:16px;transition:border-color .2s}
+  .f-input:focus{border-color:#1A3525}
+  .f-input.arabic{font-family:'Amiri',serif;font-size:26px;direction:rtl;text-align:right}
+  .btn-row{display:flex;gap:12px;flex-wrap:wrap}
+  .btn-save{background:#1A3525;color:#C9A84C;border:none;border-radius:9px;
+    padding:14px 28px;font-size:18px;font-weight:600}
+  .btn-save:active{background:#0F2218}
+  .btn-cancel{background:#fff;color:#7A6A4A;border:2px solid #D8D0BC;border-radius:9px;
+    padding:14px 22px;font-size:18px}
+  .add-btn{display:block;margin:14px 16px 0;width:calc(100% - 32px);
+    background:#1A3525;color:#C9A84C;border:none;border-radius:14px;
+    padding:18px;font-size:20px;font-weight:600;
+    box-shadow:0 4px 14px rgba(26,53,37,.2)}
+  .add-btn:active{background:#0F2218}
+  .empty-state{text-align:center;padding:60px 24px;color:#B0A080;font-size:18px;line-height:1.8}
+  .del-btn{background:none;border:none;color:#D0C0A0;font-size:22px;padding:4px 8px;flex-shrink:0}
+  .del-btn:active{color:#D06050}
+
+  .last-card{margin-bottom:24px}
 </style>
 </head>
 <body>
@@ -120,388 +124,282 @@
 <script type="text/babel">
 const { useState, useRef, useEffect, useCallback } = React;
 
-const SK_COUNTS  = 'af_counts_v2';
-const SK_TARGETS = 'af_targets_v2';
-const SK_MYDUAS  = 'af_myduas_v2';
+const SK_C = 'af_c_v3';
+const SK_M = 'af_m_v3';
 
-const loadLS = (k, fb) => { try { const v=localStorage.getItem(k); return v?JSON.parse(v):fb; } catch(e){return fb;} };
-const saveLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
+const loadLS = (k,fb)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):fb;}catch(e){return fb;}};
+const saveLS = (k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
 
 const DUAS = [
-  {id:'d1',title:"Лучшее дуа дня Арафат",badge:"★ Величайшее",
+  {id:'d1', badge:"Главное дуа дня Арафат",
    arabic:"لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
-   transliteration:"Lā ilāha illallāhu waḥdahu lā sharīka lahu, lahul-mulku wa lahul-ḥamdu wa huwa ʿalā kulli shay'in qadīr",
-   translation:"Нет бога, кроме Аллаха Единого, у Которого нет сотоварища. Ему принадлежит власть и Ему — хвала, и Он над каждой вещью мощен",
-   source:"Сунан ат-Тирмизи",color:"#D4AF37"},
-  {id:'d2',title:"Дуа о прощении",badge:"Покаяние",
+   trans:"Ля иляха иллаллаху вахдаху ля шарика лях, ляхуль-мульку ва ляхуль-хамду ва хуа 'аля кулли шай'ин кадир",
+   transl:"Нет бога, кроме Аллаха Единого, нет у Него сотоварища. Ему принадлежит власть и хвала, и Он над каждой вещью мощен",
+   source:"Сунан ат-Тирмизи"},
+  {id:'d2', badge:"Дуа о прощении",
    arabic:"اللَّهُمَّ إِنَّكَ عَفُوٌّ كَرِيمٌ تُحِبُّ الْعَفْوَ فَاعْفُ عَنَّا",
-   transliteration:"Allāhumma innaka ʿafuwwun karīmun tuḥibbul-ʿafwa faʿfu ʿannā",
-   translation:"О Аллах, поистине Ты — Прощающий, Щедрый, любишь прощение — так прости же нас",
-   source:"Сунан ат-Тирмизи",color:"#7EB8C4"},
-  {id:'d3',title:"Дуа о благе двух миров",badge:"Дунья и Ахира",
+   trans:"Аллахумма иннака 'афуввун каримун тухиббуль-'афва фа'фу 'анна",
+   transl:"О Аллах, поистине Ты — Прощающий, Щедрый, любишь прощение — так прости же нас",
+   source:"Сунан ат-Тирмизи"},
+  {id:'d3', badge:"Дуа о благе обоих миров",
    arabic:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
-   transliteration:"Rabbanā ātinā fid-dunyā ḥasanatan wa fil-ākhirati ḥasanatan wa qinā ʿadhāban-nār",
-   translation:"Господь наш! Даруй нам добро в этом мире и добро в Последнем мире, и защити нас от мучений огня",
-   source:"Сура Аль-Бакара, 2:201",color:"#9B8EC4"},
-  {id:'d4',title:"Дуа о здоровье и достатке",badge:"Ризк",
+   trans:"Раббана атина фид-дунья хасанатан ва филь-ахирати хасанатан ва кина 'азабан-нар",
+   transl:"Господь наш, даруй нам добро в этом мире и добро в Последнем мире, и защити нас от мучений Огня",
+   source:"Сура Аль-Бакара, 2:201"},
+  {id:'d4', badge:"Дуа о здоровье и уделе",
    arabic:"اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَعَافِنِي وَارْزُقْنِي",
-   transliteration:"Allāhumma-ghfir lī warḥamnī wa ʿāfinī warzuqnī",
-   translation:"О Аллах, прости меня, помилуй меня, дай мне здоровье и обеспечь меня уделом",
-   source:"Сахих Муслим",color:"#78C47E"},
-  {id:'d5',title:"Тасбих величайший",badge:"Зикр",
+   trans:"Аллахумма-гфир ли вархамни ва 'афини варзукни",
+   transl:"О Аллах, прости меня, помилуй меня, даруй мне здоровье и обеспечь меня уделом",
+   source:"Сахих Муслим"},
+  {id:'d5', badge:"Тасбих",
    arabic:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ سُبْحَانَ اللَّهِ الْعَظِيمِ",
-   transliteration:"Subḥānallāhi wa biḥamdihi, Subḥānallāhil-ʿaẓīm",
-   translation:"Пречист Аллах и хвала Ему, Пречист Аллах Великий",
-   source:"Сахих аль-Бухари",color:"#C47E7E"},
-  {id:'d6',title:"Дуа об увеличении знания",badge:"ʿильм",
+   trans:"Субханаллахи ва бихамдихи, субханаллахиль-'азым",
+   transl:"Пречист Аллах и хвала Ему. Пречист Аллах Великий",
+   source:"Сахих аль-Бухари"},
+  {id:'d6', badge:"Дуа о знании",
    arabic:"رَّبِّ زِدْنِي عِلْمًا",
-   transliteration:"Rabbi zidnī ʿilmā",
-   translation:"Господь мой, прибавь мне знания",
-   source:"Сура Та Ха, 20:114",color:"#C4A87E"},
-  {id:'d7',title:"Дуа о защите от Ада",badge:"Защита",
+   trans:"Рабби зидни 'ильма",
+   transl:"Господь мой, прибавь мне знания",
+   source:"Сура Та Ха, 20:114"},
+  {id:'d7', badge:"Дуа о защите от Огня",
    arabic:"اللَّهُمَّ أَجِرْنِي مِنَ النَّارِ",
-   transliteration:"Allāhumma ajirni minan-nār",
-   translation:"О Аллах, защити меня от Огня",
-   source:"Сунан Абу Дауд",color:"#E07B54"},
-  {id:'d8',title:"Дуа о наставлении на прямой путь",badge:"Хидайя",
+   trans:"Аллахумма аджирни минан-нар",
+   transl:"О Аллах, защити меня от Огня",
+   source:"Сунан Абу Дауд"},
+  {id:'d8', badge:"Дуа о прямом пути",
    arabic:"اللَّهُمَّ اهْدِنِي وَسَدِّدْنِي",
-   transliteration:"Allāhumma-hdinī wa saddidnī",
-   translation:"О Аллах, наставь меня на прямой путь и направь меня к правильному",
-   source:"Сахих Муслим",color:"#54A0E0"},
+   trans:"Аллахумма-хдини ва саддидни",
+   transl:"О Аллах, наставь меня на прямой путь и направь меня к верному",
+   source:"Сахих Муслим"},
+  {id:'d9', badge:"Дуа о великом благе",
+   arabic:"اللهم إني أسألك من فضلك العظيم",
+   trans:"Аллахумма инни ас'алюка мин фадликаль-азым",
+   transl:"О Аллах, я прошу у Тебя из Твоего великого блага",
+   source:"Муснад имама Ахмада"},
+  {id:'d10', badge:"Дуа Живому, Вечносущему",
+   arabic:"اللَّهُمَّ إِنِّي أَسْأَلُكَ بِأَنَّ لَكَ الْحَمْدُ، لَا إِلَهَ إِلَّا أَنْتَ، الْمَنَّانُ، بَدِيعُ السَّمَاوَاتِ وَالْأَرْضِ، يَا ذَا الْجَلَالِ وَالْإِكْرَامِ، يَا حَيُّ يَا قَيُّومُ",
+   trans:"Аллахумма инни асалюка бианна лякаль-хамд, ля иляха илля анта, аль-Маннан, Бадиус-самауати уаль-ард, йа Заль-джаляли уаль-икрам, йа Хаййу йа Каййум",
+   transl:"О Аллах, поистине, я прошу Тебя, ибо Тебе принадлежит вся хвала. Нет божества, достойного поклонения, кроме Тебя, аль-Маннан (Щедро Дарующий), Создатель небес и земли без примера, о Обладатель величия и почёта, о Живой, о Поддерживающий жизнь",
+   source:"Муснад имама Ахмада"},
 ];
 
-const TABS   = ["arabic","transliteration","translation"];
-const LABELS = {arabic:"Арабский",transliteration:"Транскрипция",translation:"Перевод"};
-const CIRC   = 2 * Math.PI * 36;
-
-/* Global counts state shared via custom event */
-function useCountsState() {
-  const [counts,  setCounts]  = useState(() => loadLS(SK_COUNTS,  {}));
-  const [targets, setTargets] = useState(() => loadLS(SK_TARGETS, {}));
-
-  useEffect(() => {
-    const handler = () => {
-      setCounts(loadLS(SK_COUNTS, {}));
-      setTargets(loadLS(SK_TARGETS, {}));
-    };
-    window.addEventListener('af_update', handler);
-    return () => window.removeEventListener('af_update', handler);
-  }, []);
-
-  const setCount = useCallback((id, val) => {
-    setCounts(prev => {
-      const next = {...prev, [id]: val};
-      saveLS(SK_COUNTS, next);
-      window.dispatchEvent(new Event('af_update'));
+function useCounts() {
+  const [counts, setCounts] = useState(()=>loadLS(SK_C,{}));
+  useEffect(()=>{
+    const h=()=>setCounts(loadLS(SK_C,{}));
+    window.addEventListener('af_upd',h);
+    return ()=>window.removeEventListener('af_upd',h);
+  },[]);
+  const setCount = useCallback((id,v)=>{
+    setCounts(prev=>{
+      const next={...prev,[id]:v};
+      saveLS(SK_C,next);
+      window.dispatchEvent(new Event('af_upd'));
       return next;
     });
-  }, []);
-
-  const setTarget = useCallback((id, val) => {
-    setTargets(prev => {
-      const next = {...prev, [id]: val};
-      saveLS(SK_TARGETS, next);
-      window.dispatchEvent(new Event('af_update'));
-      return next;
-    });
-    setCount(id, 0);
-  }, [setCount]);
-
-  return { counts, targets, setCount, setTarget };
+  },[]);
+  return {counts,setCount};
 }
 
-/* Mini counter */
-function MiniCounter({ id, counts, targets, setCount, setTarget }) {
-  const [ripples, setRipples] = useState([]);
-  const [flash,   setFlash]   = useState(false);
-  const rid = useRef(0);
+function Counter({id,counts,setCount}){
+  const [ripples,setRipples]=useState([]);
+  const [flash,setFlash]=useState(false);
+  const rid=useRef(0);
+  const count=counts[id]||0;
+  const cycles=Math.floor(count/33);
+  const left=33-(count%33);
 
-  const count  = counts[id]  || 0;
-  const target = targets[id] || 33;
-  const offset = CIRC * (1 - (count % target) / target);
-  const cycles = Math.floor(count / target);
-
-  const handleTap = (e) => {
+  const tap=(e)=>{
     e.stopPropagation();
-    const next = count + 1;
-    setCount(id, next);
-    const rect = e.currentTarget.getBoundingClientRect();
-    const rid_id = ++rid.current;
-    setRipples(r => [...r, {id: rid_id, x: e.clientX-rect.left, y: e.clientY-rect.top}]);
-    setTimeout(() => setRipples(r => r.filter(rr => rr.id !== rid_id)), 650);
-    if (next > 0 && next % target === 0) {
-      setFlash(true);
-      setTimeout(() => setFlash(false), 900);
-    }
+    const next=count+1;
+    setCount(id,next);
+    const rect=e.currentTarget.getBoundingClientRect();
+    const rid_id=++rid.current;
+    setRipples(r=>[...r,{id:rid_id,x:e.clientX-rect.left,y:e.clientY-rect.top}]);
+    setTimeout(()=>setRipples(r=>r.filter(x=>x.id!==rid_id)),600);
+    if(next>0&&next%33===0){setFlash(true);setTimeout(()=>setFlash(false),1800);}
   };
 
   return (
-    <div style={{marginTop:20,paddingTop:16,borderTop:"1px solid rgba(212,175,55,.1)"}}
-         onClick={e => e.stopPropagation()}>
-      <div style={{display:"flex",alignItems:"center",gap:18,flexWrap:"wrap"}}>
-
-        {/* Ring + tap */}
-        <div style={{position:"relative",width:88,height:88,flexShrink:0}}>
-          <svg style={{position:"absolute",inset:0,overflow:"visible"}} width="88" height="88" viewBox="0 0 88 88">
-            <circle cx="44" cy="44" r="36" fill="none" stroke="rgba(212,175,55,.07)" strokeWidth="3"/>
-            <circle cx="44" cy="44" r="36" fill="none" stroke="#D4AF37" strokeWidth="2"
-              strokeLinecap="round" strokeDasharray={CIRC} strokeDashoffset={offset}
-              transform="rotate(-90 44 44)" style={{transition:"stroke-dashoffset .25s ease"}} opacity="0.65"/>
-          </svg>
-          <button className={`tap-btn${flash?" flash":""}`} onClick={handleTap}
-            style={{position:"absolute",inset:0,width:"100%",height:"100%"}}>
-            {ripples.map(r=><span key={r.id} className="ripple" style={{left:r.x,top:r.y}}/>)}
-            <span style={{fontSize:26,fontWeight:300,color:"#D4AF37",lineHeight:1,position:"relative",zIndex:1}}>{count}</span>
-            <span style={{fontSize:9,color:"#5A4A2A",letterSpacing:".12em",textTransform:"uppercase",marginTop:2,position:"relative",zIndex:1}}>нажать</span>
-          </button>
-        </div>
-
-        <div style={{flex:1,minWidth:160}}>
-          {/* Stats */}
-          <div style={{display:"flex",gap:14,marginBottom:11}}>
-            {[["циклов",cycles],["в цикле",count%target],["осталось",target-(count%target)]].map(([l,v])=>(
-              <div key={l} style={{textAlign:"center"}}>
-                <div style={{fontSize:17,color:"#D4AF37",fontWeight:300,lineHeight:1}}>{v}</div>
-                <div style={{fontSize:9,color:"#4A3A2A",letterSpacing:".07em",textTransform:"uppercase",marginTop:2}}>{l}</div>
-              </div>
-            ))}
+    <div className="ctr-box" onClick={e=>e.stopPropagation()}>
+      <div className="ctr-lbl">Счётчик прочтений</div>
+      <div className="ctr-row">
+        <button className="tap-btn" onClick={tap}>
+          {ripples.map(r=><span key={r.id} className="ripple" style={{left:r.x,top:r.y}}/>)}
+          <span style={{position:"relative",zIndex:1}}>{count}</span>
+        </button>
+        <div className="ctr-stats">
+          <div className="stat">
+            <div className="stat-n">{cycles}</div>
+            <div className="stat-l">циклов по 33</div>
           </div>
-          {/* Target + reset */}
-          <div style={{display:"flex",gap:5,flexWrap:"wrap",alignItems:"center"}}>
-            <span style={{fontSize:11,color:"#4A3A2A",marginRight:2}}>Цель:</span>
-            {[33,99,100,1000].map(t=>(
-              <button key={t} className={`target-chip${target===t?" sel":""}`}
-                onClick={e=>{e.stopPropagation();setTarget(id,t);}}>{t}×</button>
-            ))}
-            <button className="reset-small"
-              onClick={e=>{e.stopPropagation();setCount(id,0);}}>сброс</button>
+          <div className="stat">
+            <div className="stat-n">{left}</div>
+            <div className="stat-l">осталось</div>
           </div>
-          {flash&&(
-            <div style={{marginTop:7,fontSize:12,color:"#D4AF37",letterSpacing:".07em"}}>
-              ✦ {cycles} {cycles===1?"цикл завершён":"завершено"}
-            </div>
-          )}
         </div>
       </div>
+      {flash&&<div className="flash-txt">✓ {cycles} {cycles===1?"цикл завершён":"цикла завершено"}!</div>}
+      <button className="reset-lnk" onClick={e=>{e.stopPropagation();setCount(id,0);}}>
+        Сбросить счётчик
+      </button>
     </div>
   );
 }
 
-/* Dua Card */
-function DuaCard({ dua, activeTab, counts, targets, setCount, setTarget }) {
-  const [open, setOpen] = useState(false);
-  const count = counts[dua.id] || 0;
-
-  const toggle = () => setOpen(o => !o);
-
+function DuaCard({dua,isLast,counts,setCount}){
+  const [open,setOpen]=useState(false);
+  const count=counts[dua.id]||0;
   return (
-    <div className={`dua-card${open?" open":""}`}>
-      {/* Clickable header */}
-      <div className="card-top" onClick={toggle}>
-        <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start"}}>
-          <div style={{flex:1,paddingRight:12}}>
-            <div className="badge" style={{color:dua.color,borderColor:dua.color+"40",background:dua.color+"12"}}>
-              {dua.badge}
-            </div>
-            <h3 style={{fontSize:18,fontWeight:400,color:"#E8E0CC",lineHeight:1.3}}>{dua.title}</h3>
-          </div>
-          <div style={{display:"flex",alignItems:"center",gap:10,flexShrink:0,marginTop:4}}>
-            {count>0&&<span style={{fontSize:12,color:"rgba(212,175,55,.55)",background:"rgba(212,175,55,.08)",
-              border:"1px solid rgba(212,175,55,.18)",borderRadius:20,padding:"1px 8px"}}>{count}</span>}
-            <span style={{color:"rgba(212,175,55,.3)",fontSize:16,
-              transform:open?"rotate(180deg)":"none",transition:"transform .3s",display:"block"}}>◇</span>
+    <div className={`card${isLast?" last-card":""}`}>
+      <div className="card-head" onClick={()=>setOpen(o=>!o)}>
+        <div style={{flex:1}}>
+          <div className="card-badge">{dua.badge}</div>
+          <div className="card-arabic-prev">
+            {dua.arabic.slice(0,38)}{dua.arabic.length>38?"…":""}
           </div>
         </div>
-        <div style={{marginTop:12}}>
-          {activeTab==="arabic"&&
-            <p className="arabic-text" style={{fontSize:open?24:19}}>
-              {open?dua.arabic:dua.arabic.slice(0,55)+(dua.arabic.length>55?"…":"")}
-            </p>}
-          {activeTab==="transliteration"&&
-            <p className="trans-text">{open?dua.transliteration:dua.transliteration.slice(0,65)+"…"}</p>}
-          {activeTab==="translation"&&
-            <p className="transl-text">{open?dua.translation:dua.translation.slice(0,75)+"…"}</p>}
+        <div style={{display:"flex",flexDirection:"column",alignItems:"flex-end",gap:8,flexShrink:0,paddingTop:2}}>
+          {count>0&&<div className="card-pill">{count}</div>}
+          <div className={`card-arrow${open?" open":""}`}>▾</div>
         </div>
       </div>
 
-      {/* Expanded body */}
       {open&&(
         <div className="card-body">
-          <div className="divider"/>
-          {activeTab!=="arabic"&&(
-            <div style={{marginTop:14}}>
-              <p style={{fontSize:10,letterSpacing:".2em",color:"rgba(212,175,55,.35)",textTransform:"uppercase",marginBottom:6}}>Арабский</p>
-              <p className="arabic-text" style={{fontSize:24}}>{dua.arabic}</p>
-            </div>
-          )}
-          {activeTab!=="transliteration"&&(
-            <div style={{marginTop:14}}>
-              <p style={{fontSize:10,letterSpacing:".2em",color:"rgba(212,175,55,.35)",textTransform:"uppercase",marginBottom:5}}>Транскрипция</p>
-              <p className="trans-text">{dua.transliteration}</p>
-            </div>
-          )}
-          {activeTab!=="translation"&&(
-            <div style={{marginTop:12}}>
-              <p style={{fontSize:10,letterSpacing:".2em",color:"rgba(212,175,55,.35)",textTransform:"uppercase",marginBottom:5}}>Перевод</p>
-              <p className="transl-text">{dua.translation}</p>
-            </div>
-          )}
-          <p style={{fontSize:11,color:"rgba(212,175,55,.25)",marginTop:14,letterSpacing:".04em"}}>Источник: {dua.source}</p>
-          <MiniCounter id={dua.id} counts={counts} targets={targets} setCount={setCount} setTarget={setTarget}/>
+          <div className="section-label">Арабский текст</div>
+          <div className="arabic-block">{dua.arabic}</div>
+
+          <div className="section-label">Транскрипция</div>
+          <div className="trans-text">{dua.trans}</div>
+
+          <div className="section-label">Перевод</div>
+          <div className="transl-text">{dua.transl}</div>
+
+          <div className="source-text">Источник: {dua.source}</div>
+
+          <Counter id={dua.id} counts={counts} setCount={setCount}/>
         </div>
       )}
     </div>
   );
 }
 
-/* App */
-function App() {
-  const [activeTab, setActiveTab] = useState("arabic");
-  const [section,   setSection]   = useState("duas");
-  const [myDuas,    setMyDuas]    = useState(() => loadLS(SK_MYDUAS, []));
-  const [showForm,  setShowForm]  = useState(false);
-  const [myOpen,    setMyOpen]    = useState(null);
-  const [form,      setForm]      = useState({title:"",arabic:"",transliteration:"",translation:""});
+function App(){
+  const [tab,setTab]=useState("duas");
+  const [myDuas,setMyDuas]=useState(()=>loadLS(SK_M,[]));
+  const [showForm,setShowForm]=useState(false);
+  const [myOpen,setMyOpen]=useState(null);
+  const [form,setForm]=useState({title:"",arabic:"",trans:"",transl:""});
+  const {counts,setCount}=useCounts();
 
-  const { counts, targets, setCount, setTarget } = useCountsState();
-
-  const saveMyDuas = (next) => { setMyDuas(next); saveLS(SK_MYDUAS, next); };
-
-  const addDua = () => {
-    if (!form.title.trim() && !form.arabic.trim()) return;
-    saveMyDuas([...myDuas, {...form, id:'m'+Date.now()}]);
-    setForm({title:"",arabic:"",transliteration:"",translation:""});
+  const saveMy=(next)=>{setMyDuas(next);saveLS(SK_M,next);};
+  const addDua=()=>{
+    if(!form.title.trim()&&!form.arabic.trim())return;
+    saveMy([...myDuas,{...form,id:'m'+Date.now()}]);
+    setForm({title:"",arabic:"",trans:"",transl:""});
     setShowForm(false);
-    setSection("myduas");
   };
 
   return (
-    <div style={{minHeight:"100vh",background:"#07090F",color:"#E8E0CC",
-      fontFamily:"'Cormorant Garamond',Georgia,serif",position:"relative",overflowX:"hidden"}}>
-      <div className="stars-bg"/>
-      <div style={{position:"relative",zIndex:1,maxWidth:760,margin:"0 auto",padding:"0 20px 80px"}}>
+    <div>
+      <div className="header">
+        <div className="hdr-sub">٩ ذو الحجة</div>
+        <div className="hdr-arabic">يَوْم عَرَفَة</div>
+        <div className="hdr-ru">День Арафат</div>
+        <div className="hdr-line"/>
+        <div className="hdr-hadith">«Нет дня, в который Аллах освобождает больше рабов от Огня, чем в день Арафата»</div>
+        <div className="hdr-ref">— Сахих Муслим</div>
+      </div>
 
-        <header style={{textAlign:"center",padding:"60px 0 40px",position:"relative"}}>
-          <div className="header-glow"/>
-          <div style={{fontSize:13,letterSpacing:"0.4em",color:"rgba(212,175,55,.5)",textTransform:"uppercase",marginBottom:16}}>
-            ٩ ذو الحجة
-          </div>
-          <h1 style={{fontSize:"clamp(36px,7vw,58px)",fontWeight:300,color:"#F0E8D0",lineHeight:1.15}}>
-            يَوْم عَرَفَة
-          </h1>
-          <p style={{fontSize:22,color:"rgba(212,175,55,.7)",fontWeight:300,marginTop:8,letterSpacing:".05em"}}>
-            День Арафат
-          </p>
-          <p style={{marginTop:20,color:"#6A5A3A",fontSize:14,maxWidth:440,margin:"20px auto 0",lineHeight:1.7,fontStyle:"italic"}}>
-            «Нет дня, в который Аллах освобождает больше рабов от огня, чем в день Арафата»
-          </p>
-          <p style={{color:"rgba(212,175,55,.3)",fontSize:12,marginTop:6}}>— Сахих Муслим</p>
-        </header>
+      <div className="nav">
+        <button className={`nav-btn${tab==="duas"?" active":""}`} onClick={()=>setTab("duas")}>Дуа</button>
+        <button className={`nav-btn${tab==="my"?" active":""}`} onClick={()=>setTab("my")}>
+          Мои дуа{myDuas.length>0?` (${myDuas.length})`:""}
+        </button>
+      </div>
 
-        <nav style={{display:"flex",justifyContent:"center",gap:8,marginBottom:40,flexWrap:"wrap"}}>
-          {[["duas","Дуа"],["myduas","Мои дуа"]].map(([k,l])=>(
-            <button key={k} className={`nav-btn${section===k?" active":""}`} onClick={()=>setSection(k)}>
-              {k==="myduas"&&myDuas.length>0?`${l} (${myDuas.length})`:l}
-            </button>
-          ))}
-        </nav>
-
-        {section==="duas"&&(
-          <div className="section-fade">
-            <div className="moon-ornament" style={{marginBottom:24}}>Мощные дуа</div>
-            <div style={{display:"flex",gap:6,justifyContent:"center",marginBottom:22,
-              background:"rgba(255,255,255,.02)",padding:"6px",borderRadius:30,
-              width:"fit-content",margin:"0 auto 22px"}}>
-              {TABS.map(t=>(
-                <button key={t} className={`tab-btn${activeTab===t?" active":""}`}
-                  onClick={()=>setActiveTab(t)}>{LABELS[t]}</button>
-              ))}
-            </div>
-            <div style={{display:"flex",flexDirection:"column",gap:12}}>
-              {DUAS.map(d=>(
-                <DuaCard key={d.id} dua={d} activeTab={activeTab}
-                  counts={counts} targets={targets} setCount={setCount} setTarget={setTarget}/>
-              ))}
-            </div>
+      <div className="page">
+        {tab==="duas"&&(
+          <div style={{paddingBottom:8}}>
+            {DUAS.map((d,i)=>(
+              <DuaCard key={d.id} dua={d} isLast={i===DUAS.length-1}
+                counts={counts} setCount={setCount}/>
+            ))}
           </div>
         )}
 
-        {section==="myduas"&&(
-          <div className="section-fade">
-            <div className="moon-ornament" style={{marginBottom:24}}>Мои дуа</div>
+        {tab==="my"&&(
+          <div style={{paddingBottom:8}}>
             {!showForm?(
-              <div style={{textAlign:"center",marginBottom:24}}>
-                <button className="submit-btn" onClick={()=>setShowForm(true)}>+ Добавить дуа</button>
-              </div>
+              <button className="add-btn" onClick={()=>setShowForm(true)}>+ Добавить своё дуа</button>
             ):(
-              <div style={{background:"rgba(255,255,255,.02)",border:"1px solid rgba(212,175,55,.15)",
-                borderRadius:16,padding:24,marginBottom:24}}>
-                <h3 style={{color:"#D4AF37",marginBottom:16,fontWeight:400,fontSize:18}}>Новое дуа</h3>
-                <div style={{display:"flex",flexDirection:"column",gap:12}}>
-                  <input className="form-input" placeholder="Название дуа" value={form.title}
-                    onChange={e=>setForm({...form,title:e.target.value})}/>
-                  <textarea className="form-input arabic-input" placeholder="نص الدعاء بالعربية"
-                    rows="3" value={form.arabic} onChange={e=>setForm({...form,arabic:e.target.value})}/>
-                  <textarea className="form-input" placeholder="Транскрипция..." rows="2"
-                    value={form.transliteration} onChange={e=>setForm({...form,transliteration:e.target.value})}/>
-                  <textarea className="form-input" placeholder="Перевод на русский..." rows="2"
-                    value={form.translation} onChange={e=>setForm({...form,translation:e.target.value})}/>
-                  <div style={{display:"flex",gap:12,marginTop:4}}>
-                    <button className="submit-btn" onClick={addDua}>Сохранить</button>
-                    <button className="cancel-btn" onClick={()=>setShowForm(false)}>Отмена</button>
-                  </div>
+              <div className="form-wrap">
+                <div className="form-title">Новое дуа</div>
+                <label className="f-label">Название</label>
+                <input className="f-input" placeholder="Например: Дуа для семьи"
+                  value={form.title} onChange={e=>setForm({...form,title:e.target.value})}/>
+                <label className="f-label">Текст на арабском</label>
+                <textarea className="f-input arabic" rows="3" placeholder="اكتب الدعاء هنا"
+                  value={form.arabic} onChange={e=>setForm({...form,arabic:e.target.value})}/>
+                <label className="f-label">Транскрипция (необязательно)</label>
+                <textarea className="f-input" rows="2" placeholder="..."
+                  value={form.trans} onChange={e=>setForm({...form,trans:e.target.value})}/>
+                <label className="f-label">Перевод</label>
+                <textarea className="f-input" rows="3" placeholder="Перевод на русский..."
+                  value={form.transl} onChange={e=>setForm({...form,transl:e.target.value})}/>
+                <div className="btn-row">
+                  <button className="btn-save" onClick={addDua}>Сохранить</button>
+                  <button className="btn-cancel" onClick={()=>setShowForm(false)}>Отмена</button>
                 </div>
               </div>
             )}
+
             {myDuas.length===0?(
-              <div style={{textAlign:"center",padding:"60px 20px"}}>
-                <div style={{fontSize:40,marginBottom:16,opacity:.2}}>☽</div>
-                <p style={{color:"#4A3A2A",fontSize:15,lineHeight:1.7}}>
-                  Здесь будут ваши личные дуа.<br/>Добавьте то, что хотите читать в этот великий день.
-                </p>
+              <div className="empty-state">
+                Ваши личные дуа появятся здесь.<br/>
+                Нажмите кнопку выше, чтобы добавить.
               </div>
             ):(
-              <div style={{display:"flex",flexDirection:"column",gap:12}}>
-                {myDuas.map(d=>(
-                  <div key={d.id} className={`dua-card${myOpen===d.id?" open":""}`}>
-                    <div className="card-top" onClick={()=>setMyOpen(myOpen===d.id?null:d.id)}>
-                      <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start"}}>
-                        <div style={{flex:1}}>
-                          <div className="badge" style={{color:"#A0C4A0",borderColor:"#A0C4A040",background:"#A0C4A010"}}>Моё дуа</div>
-                          <h3 style={{fontSize:18,fontWeight:400,color:"#E8E0CC"}}>{d.title||"Без названия"}</h3>
-                        </div>
-                        <div style={{display:"flex",gap:8,alignItems:"center",flexShrink:0}}>
-                          {(counts[d.id]||0)>0&&(
-                            <span style={{fontSize:12,color:"rgba(212,175,55,.55)",background:"rgba(212,175,55,.08)",
-                              border:"1px solid rgba(212,175,55,.18)",borderRadius:20,padding:"1px 8px"}}>{counts[d.id]}</span>
-                          )}
-                          <button className="delete-btn"
-                            onClick={e=>{e.stopPropagation();saveMyDuas(myDuas.filter(x=>x.id!==d.id));}}>✕</button>
-                        </div>
-                      </div>
-                      {d.arabic&&<p className="arabic-text" style={{marginTop:10,fontSize:19}}>{d.arabic}</p>}
+              myDuas.map((d,i)=>(
+                <div key={d.id} className={`card${i===myDuas.length-1?" last-card":""}`}>
+                  <div className="card-head" onClick={()=>setMyOpen(myOpen===d.id?null:d.id)}>
+                    <div style={{flex:1}}>
+                      <div className="card-badge">Моё дуа</div>
+                      <div className="card-arabic-prev" style={{fontSize:22}}>{d.title||"Без названия"}</div>
+                      {d.arabic&&<div className="card-arabic-prev" style={{fontSize:22,marginTop:4}}>
+                        {d.arabic.slice(0,36)}{d.arabic.length>36?"…":""}
+                      </div>}
                     </div>
-                    {myOpen===d.id&&(
-                      <div className="card-body">
-                        <div className="divider"/>
-                        {d.transliteration&&<p className="trans-text" style={{marginTop:14}}>{d.transliteration}</p>}
-                        {d.translation&&<p className="transl-text" style={{marginTop:10}}>{d.translation}</p>}
-                        <MiniCounter id={d.id} counts={counts} targets={targets} setCount={setCount} setTarget={setTarget}/>
-                      </div>
-                    )}
+                    <div style={{display:"flex",alignItems:"center",gap:10,flexShrink:0}}>
+                      {(counts[d.id]||0)>0&&<div className="card-pill">{counts[d.id]}</div>}
+                      <button className="del-btn"
+                        onClick={e=>{e.stopPropagation();saveMy(myDuas.filter(x=>x.id!==d.id));}}>✕</button>
+                      <div className={`card-arrow${myOpen===d.id?" open":""}`}>▾</div>
+                    </div>
                   </div>
-                ))}
-              </div>
+                  {myOpen===d.id&&(
+                    <div className="card-body">
+                      {d.arabic&&<>
+                        <div className="section-label">Арабский текст</div>
+                        <div className="arabic-block">{d.arabic}</div>
+                      </>}
+                      {d.trans&&<>
+                        <div className="section-label">Транскрипция</div>
+                        <div className="trans-text">{d.trans}</div>
+                      </>}
+                      {d.transl&&<>
+                        <div className="section-label">Перевод</div>
+                        <div className="transl-text">{d.transl}</div>
+                      </>}
+                      <Counter id={d.id} counts={counts} setCount={setCount}/>
+                    </div>
+                  )}
+                </div>
+              ))
             )}
           </div>
         )}
-
-        <footer style={{textAlign:"center",marginTop:80,paddingTop:32,borderTop:"1px solid rgba(212,175,55,.07)"}}>
-          <div style={{fontSize:22,color:"rgba(212,175,55,.22)",letterSpacing:".3em",marginBottom:12}}>✦ ✦ ✦</div>
-          <p style={{color:"#2A1A0A",fontSize:13,letterSpacing:".05em"}}>
-            Пусть Аллах примет все ваши дуа в этот благословенный день
-          </p>
-        </footer>
       </div>
     </div>
   );
